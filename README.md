@@ -3,6 +3,7 @@
 I made this mini voice assistant project in Python to practice speech recognition, text-to-speech, and basic automation. It listens to my voice commands, replies back using Windows voice, tells the time and date, opens websites, and plays songs from a custom music dictionary.
 
 # What It Can Do
+- ** Wake Word Detection:** Activates on saying `"Chatbot"` (or responds directly to commands).
 - **Time & Date:** Tells the current time and today's date when asked.
 - **Open Websites:** Opens Google, YouTube, Brave, Claude, and Telegram directly in the browser.
 - **Play Music:** Plays songs saved in `musiclibrary.py` on YouTube.
