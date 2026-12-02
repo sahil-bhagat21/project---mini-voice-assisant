@@ -32,8 +32,8 @@ def command():
 
          return word.lower()
 
-         if(word.lower() == "chatbot"):
-            print("yes sir")
+ #  if(word.lower() == "chatbot"):
+#     speak("yes sir")
 
       except sr.WaitTimeoutError:
           print("No voice detected ")
@@ -101,12 +101,17 @@ def run_assisant():
             break
 
         elif word.lower().startswith("play"):
-            song = word.lower().replace("play ", "")
-            link = musiclibrary.music[song]
-            webbrowser.open(link)
+            song = word.lower().replace("play", "", 1).strip()
+            print(f"Searching song: '{song}'")
+
+            link = musiclibrary.music.get(song)
+            if link:
+                webbrowser.open(link)
+            else:
+                speak(f"Sorry sir, {song} is not in my music library")
 
         else:
-            speak("I didn't understand that command.")    
+            speak(f"I didn't understand that command {word}")
 
 
 run_assisant()
